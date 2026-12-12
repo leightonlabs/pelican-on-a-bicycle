@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鹈鹕骑自行车 · 豆包</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #bfe3ff; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  svg { width: min(100vw, 1100px); height: auto; display: block; }
+
+  .cloud { animation: drift 22s linear infinite; }
+  .cloud.c2 { animation-duration: 30s; animation-delay: -10s; }
+  @keyframes drift {
+    from { transform: translateX(-160px); }
+    to   { transform: translateX(1080px); }
+  }
+
+  .wheel { animation: spin 1.8s linear infinite; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .rider { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  .dash { animation: dashMove 1.1s linear infinite; }
+  @keyframes dashMove {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-120px); }
+  }
+
+  .title { font-size: 30px; font-weight: 700; fill: #2b4a6b; letter-spacing: 2px; }
+  .sub   { font-size: 15px; fill: #5c7d99; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一只鹈鹕骑着自行车在路上前行的动画">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#aedcff"/>
+      <stop offset="100%" stop-color="#e8f5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+
+  <circle cx="820" cy="100" r="46" fill="#ffd76e" opacity="0.9"/>
+  <circle cx="820" cy="100" r="60" fill="#ffd76e" opacity="0.25"/>
+
+  <g class="cloud" fill="#ffffff" opacity="0.9">
+    <ellipse cx="120" cy="110" rx="46" ry="22"/>
+    <ellipse cx="150" cy="100" rx="34" ry="18"/>
+    <ellipse cx="90"  cy="102" rx="28" ry="15"/>
+  </g>
+  <g class="cloud c2" fill="#ffffff" opacity="0.8">
+    <ellipse cx="300" cy="70" rx="40" ry="18"/>
+    <ellipse cx="330" cy="62" rx="28" ry="15"/>
+  </g>
+
+  <text x="480" y="64" text-anchor="middle" class="title">鹈鹕骑自行车</text>
+  <text x="480" y="90" text-anchor="middle" class="sub">豆包制作 · 一路向前</text>
+
+  <rect x="0" y="430" width="960" height="110" fill="#8d99ae"/>
+  <rect x="0" y="430" width="960" height="10" fill="#707c93"/>
+
+  <g fill="#f4f6f8" class="dash">
+    <rect x="20"  y="478" width="70" height="10" rx="5"/>
+    <rect x="160" y="478" width="70" height="10" rx="5"/>
+    <rect x="300" y="478" width="70" height="10" rx="5"/>
+    <rect x="440" y="478" width="70" height="10" rx="5"/>
+    <rect x="580" y="478" width="70" height="10" rx="5"/>
+    <rect x="720" y="478" width="70" height="10" rx="5"/>
+    <rect x="860" y="478" width="70" height="10" rx="5"/>
+    <rect x="1000" y="478" width="70" height="10" rx="5"/>
+  </g>
+
+  <g class="rider">
+    <g stroke="#2b4a6b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g class="wheel">
+        <circle cx="330" cy="392" r="58" fill="#eef3f7" stroke="#2b4a6b"/>
+        <line x1="330" y1="334" x2="330" y2="450"/>
+        <line x1="272" y1="392" x2="388" y2="392"/>
+        <line x1="289" y1="351" x2="371" y2="433"/>
+        <line x1="371" y1="351" x2="289" y2="433"/>
+      </g>
+      <g class="wheel">
+        <circle cx="630" cy="392" r="58" fill="#eef3f7" stroke="#2b4a6b"/>
+        <line x1="630" y1="334" x2="630" y2="450"/>
+        <line x1="572" y1="392" x2="688" y2="392"/>
+        <line x1="589" y1="351" x2="671" y2="433"/>
+        <line x1="671" y1="351" x2="589" y2="433"/>
+      </g>
+      <line x1="330" y1="392" x2="470" y2="330"/>
+      <line x1="470" y1="330" x2="630" y2="392"/>
+      <line x1="330" y1="392" x2="430" y2="392"/>
+      <line x1="430" y1="392" x2="470" y2="330"/>
+      <line x1="470" y1="330" x2="470" y2="300"/>
+      <line x1="448" y1="300" x2="492" y2="300" stroke-width="9"/>
+      <line x1="630" y1="392" x2="600" y2="300"/>
+      <line x1="586" y1="300" x2="616" y2="300" stroke-width="9"/>
+      <circle cx="430" cy="392" r="12" fill="#2b4a6b" stroke="none"/>
+    </g>
+
+    <g>
+      <g stroke="#f2994a" stroke-width="7" stroke-linecap="round">
+        <line x1="452" y1="300" x2="430" y2="386"/>
+        <line x1="472" y1="300" x2="446" y2="386"/>
+      </g>
+      <ellipse cx="470" cy="258" rx="66" ry="44" fill="#ffffff" stroke="#d9e2ea" stroke-width="3"/>
+      <path d="M 430 250 Q 470 226 512 256 Q 486 286 446 278 Z" fill="#e9f1f7" stroke="#c9d8e2" stroke-width="3"/>
+      <circle cx="528" cy="228" r="30" fill="#ffffff" stroke="#d9e2ea" stroke-width="3"/>
+      <circle cx="536" cy="222" r="5" fill="#2b4a6b"/>
+      <circle cx="538" cy="220" r="1.6" fill="#ffffff"/>
+      <path d="M 552 226 Q 600 232 586 258 Q 558 256 548 240 Z" fill="#f2994a" stroke="#e0873a" stroke-width="3"/>
+      <path d="M 556 238 Q 584 244 574 256 Q 558 252 552 244 Z" fill="#ffc07a"/>
+      <path d="M 406 252 L 378 238 L 388 266 Z" fill="#e9f1f7" stroke="#c9d8e2" stroke-width="3"/>
+    </g>
+  </g>
+
+  <g fill="#7bbf7a">
+    <path d="M 80 430 q 6 -22 12 0 Z"/>
+    <path d="M 150 430 q 6 -18 12 0 Z"/>
+    <path d="M 780 430 q 6 -22 12 0 Z"/>
+    <path d="M 870 430 q 6 -18 12 0 Z"/>
+  </g>
+</svg>
+</body>
+</html>
